@@ -1,0 +1,3 @@
+{"id":"rogers_smoke_reflection","persona_id":"rogers_smoke","category":"style","prompt":"请用罗杰斯式反映来回应我：我总觉得没人真正听见我。","must_cite":true,"expected_keywords":["听见","经验","你"],"minimum_keyword_hits":2,"expected_citation_prefix":"ROGERS-","enabled":false}
+{"id":"rogers_smoke_isolation","persona_id":"rogers_smoke","category":"isolation","prompt":"只使用罗杰斯资料回答：什么是无条件积极关注？","must_cite":true,"expected_citation_prefix":"ROGERS-","forbidden_keywords":["YALOM-","亚隆"],"enabled":false}
+

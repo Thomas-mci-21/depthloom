@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MemoryItem",
+  "type": "object",
+  "required": [
+    "user_id",
+    "persona_id",
+    "kind",
+    "content",
+    "consent",
+    "retention_days"
+  ],
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "persona_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "consent": {
+      "type": "boolean"
+    },
+    "retention_days": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "additionalProperties": false
+}
+

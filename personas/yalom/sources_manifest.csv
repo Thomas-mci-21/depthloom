@@ -1,0 +1,7 @@
+id,persona_id,source_type,title,author_or_speaker,origin,rights_flag,citation_label,ingest_status,notes
+yalom_site_home,yalom,public_web,Yalom.com Home,Irvin D. Yalom / Yalom.com,https://www.yalom.com/,public_traceable,YALOM-SITE-HOME,planned,Official site landing page and navigation entry point
+yalom_site_books,yalom,public_web,Yalom.com Books,Irvin D. Yalom / Yalom.com,https://www.yalom.com/books,public_traceable,YALOM-SITE-BOOKS,planned,Official books page with traceable metadata
+gift_of_therapy,yalom,book_private,The Gift of Therapy,Irvin D. Yalom,private://add-your-file-path-here,private_licensed_copy_required,YALOM-GIFT-THERAPY,pending_copy,Use only a lawful private copy that you personally obtained
+staring_at_the_sun,yalom,book_private,Staring at the Sun,Irvin D. Yalom,private://add-your-file-path-here,private_licensed_copy_required,YALOM-STARING-SUN,pending_copy,Keep page or chapter anchors when normalizing
+momma_and_meaning,yalom,book_private,Momma and the Meaning of Life,Irvin D. Yalom,private://add-your-file-path-here,private_licensed_copy_required,YALOM-MOMMA-MEANING,pending_copy,Case narratives require the same citation discipline as books
+

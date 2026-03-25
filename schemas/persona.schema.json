@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PersonaSpec",
+  "type": "object",
+  "required": [
+    "id",
+    "display_name",
+    "style_card",
+    "safety_profile",
+    "retrieval_scope",
+    "citation_policy",
+    "disallowed_claims"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "style_card": {
+      "type": "object"
+    },
+    "safety_profile": {
+      "type": "object"
+    },
+    "retrieval_scope": {
+      "type": "object",
+      "required": [
+        "dataset_name",
+        "persona_filter",
+        "deny_cross_persona"
+      ],
+      "properties": {
+        "dataset_name": {
+          "type": "string"
+        },
+        "persona_filter": {
+          "type": "string"
+        },
+        "deny_cross_persona": {
+          "type": "boolean"
+        },
+        "document_name_prefix": {
+          "type": "string"
+        }
+      }
+    },
+    "citation_policy": {
+      "type": "object"
+    },
+    "disallowed_claims": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "answer_boundaries": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "memory_policy": {
+      "type": "object"
+    },
+    "enabled_for_eval": {
+      "type": "boolean"
+    }
+  },
+  "additionalProperties": true
+}
+

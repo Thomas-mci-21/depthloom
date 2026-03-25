@@ -1,0 +1,4 @@
+id,persona_id,source_type,title,author_or_speaker,origin,rights_flag,citation_label,ingest_status,notes
+rogers_bio_page,rogers_smoke,public_web,Carl Rogers Biography Placeholder,Carl Rogers Institute,https://example.com/replace-with-traceable-source,public_traceable,ROGERS-BIO,planned,Replace with a real public traceable source before enabling runtime use
+on_becoming_a_person,rogers_smoke,book_private,On Becoming a Person,Carl R. Rogers,private://add-your-file-path-here,private_licensed_copy_required,ROGERS-BECOMING,pending_copy,Smoke scaffold only until real sources are loaded
+

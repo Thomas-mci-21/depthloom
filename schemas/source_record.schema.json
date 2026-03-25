@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SourceRecord",
+  "type": "object",
+  "required": [
+    "id",
+    "persona_id",
+    "source_type",
+    "title",
+    "author_or_speaker",
+    "origin",
+    "rights_flag",
+    "citation_label",
+    "ingest_status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "persona_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "source_type": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "author_or_speaker": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "rights_flag": {
+      "type": "string"
+    },
+    "citation_label": {
+      "type": "string",
+      "pattern": "^[A-Z0-9_-]+$"
+    },
+    "ingest_status": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}
+
