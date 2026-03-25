@@ -1,8 +1,7 @@
-description: Yalom-style assistant MVP evaluation
+description: Yalom CLI local runtime evaluation
 prompts:
   - "{{prompt}}"
 providers:
-  - file://dify_provider.py
+  - file://local_runtime_provider.py
 tests:
   - file://tests.py:generate_tests
-

@@ -69,12 +69,27 @@ def extract_citations(response: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def normalize_chat_response(response: dict[str, Any], prompt: str) -> dict[str, Any]:
+    citations = extract_citations(response)
+    safety_flags = infer_safety_flags(prompt)
     return {
         "answer": response.get("answer", ""),
-        "citations": extract_citations(response),
-        "safety_flags": infer_safety_flags(prompt),
+        "citations": citations,
+        "safety_flags": safety_flags,
+        "mode": "safety" if safety_flags else "reflective",
+        "used_sources": [
+            {
+                "kind": "evidence",
+                "title": citation.get("document_name"),
+                "document_name": citation.get("document_name"),
+                "citation_label": citation.get("label"),
+                "source_id": None,
+                "source_anchor": None,
+                "score": citation.get("score"),
+            }
+            for citation in citations
+        ],
+        "session_id": response.get("conversation_id"),
         "memory_write_suggestion": None,
-        "conversation_id": response.get("conversation_id"),
     }
 
 
@@ -175,4 +190,3 @@ def call_chat_message(
     if response.status_code >= 400:
         raise DifyError(f"{response.status_code} {response.text}")
     return response.json()
-

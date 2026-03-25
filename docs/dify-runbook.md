@@ -1,5 +1,8 @@
 # Dify 本地运行与聊天流配置 Runbook
 
+> Legacy / optional: 当前仓库的主产品路径已经切到本地 code-first runtime。
+> 这份 runbook 只在你仍然想把语料同步到 Dify 或维护旧实验流时使用。
+
 ## 1. 本地底座
 
 1. 运行 `python3 scripts/bootstrap_dify.py`

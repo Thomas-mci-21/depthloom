@@ -23,6 +23,18 @@
         "type": "string"
       }
     },
+    "mode": {
+      "type": "string"
+    },
+    "used_sources": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "session_id": {
+      "type": "string"
+    },
     "memory_write_suggestion": {
       "type": [
         "string",

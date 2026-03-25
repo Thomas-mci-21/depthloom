@@ -1,28 +1,73 @@
-# 欧文·亚隆风格对话助手 MVP
+# DepthLoom
 
-这是一个以 [Dify](https://github.com/langgenius/dify) 为本地自托管底座的仓库骨架，目标是尽快落一个“基于亚隆作品与公开资料的存在主义对话助手”私有 MVP。它不把自己定位成心理咨询替代品，而是把重点放在四件事上：
+DepthLoom 现在是一个本地优先的亚隆风格 CLI。
 
-1. 人物包可扩展，但第一版只上线 `yalom`
-2. 资料治理可追溯，知识库按人物完全隔离
-3. 聊天流固定为“安全预检 -> 查询改写 -> 人物内检索 -> 回答 -> 安全复检”
-4. 评测优先覆盖引用、幻觉控制、安全边界和串库
+你可以把它理解成一个“默认就是亚隆导向”的聊天程序：
 
-## 目录
+- 打开就能聊，不需要你每次重写角色 prompt
+- 平时更偏陪你做存在主义反思
+- 遇到事实型问题时，会尽量回到本地资料
+- 遇到危机、诊断、药量这类问题时，会主动收回边界
 
-- `personas/`
-  - 每个人物一个独立人物包：`persona.yaml`、`sources_manifest.csv`、`eval_prompts.jsonl`
-- `schemas/`
-  - `PersonaSpec`、`SourceRecord`、`MemoryItem`、`ChatRequest`、`ChatResponse` 的 JSON Schema
+现在的目标不是做完整网站，而是先把一个你自己就能用的 CLI 做稳。  
+后面如果要接 Web，这套内部结构也已经留好了接口。
+
+## 现在能做什么
+
+- 以亚隆风格和你连续对话
+- 保留当前会话上下文
+- 从本地整理好的资料里做检索
+- 在需要时给出引用
+- 保存会话记录
+- 对危险话题自动切换到更安全的回应方式
+
+## 现在还没做什么
+
+- 还没有 Web 页面
+- 还没有长期记忆画像
+- 还不想做成多 persona 平台
+- 如果你还没准备好亚隆资料，事实型回答会更保守，可能直接说“资料不足，无法确认”
+
+## 它大概怎么工作
+
+不用把它想得太复杂。每次你输入一句话，它大致做这几步：
+
+1. 先看这句话是不是安全风险话题
+2. 判断这轮更像哪一类：
+   - 纯陪聊反思
+   - 查资料/问出处
+   - 一半在聊自己，一半在问亚隆怎么看
+3. 如果需要，就去本地资料里找相关内容
+4. 生成回答
+5. 再做一次边界检查
+6. 把这轮对话存进当前会话
+
+所以它不是“每轮都硬做 RAG”，而是该查的时候查，不该查的时候就更自然地聊。
+
+## 项目结构
+
+你可以先把仓库简单理解成这几块：
+
+- `personas/yalom/`
+  - 亚隆的人设、资料清单、主题卡、评测样本
 - `scripts/`
-  - Dify 启动脚手架、书籍整理、公开网页抓取、知识库同步、静态校验
+  - 资料整理、切块、建索引等脚本
+- `src/depthloom/cli/`
+  - CLI 入口
+- `src/depthloom/application/`
+  - 真正的对话逻辑
+- `src/depthloom/infrastructure/`
+  - 模型调用、本地索引、会话存储
 - `promptfoo/`
-  - 直接打 Dify App API 的 Promptfoo provider、测试生成器和断言
-- `docs/`
-  - Dify 本地搭建、聊天流配置、数据治理与安全说明
+  - 评测
 
-## 快速开始
+如果你想看更技术一点的实现说明，可以看：
 
-### 1. 安装 Python 依赖
+- [docs/runtime-architecture.md](docs/runtime-architecture.md)
+
+## 怎么开始用
+
+### 1. 安装依赖
 
 ```bash
 python3 -m venv .venv
@@ -30,69 +75,85 @@ source .venv/bin/activate
 python3 -m pip install -e .[books,crawl]
 ```
 
-### 2. 启动 Dify 本地底座
+### 2. 配模型环境变量
 
 ```bash
-python3 scripts/bootstrap_dify.py
+export OPENAI_API_KEY=...
+export OPENAI_CHAT_MODEL=gpt-4.1-mini
+export OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+export OPENAI_BASE_URL=https://api.openai.com/v1
 ```
 
-这一步会把官方 Dify 仓库克隆到 `.vendor/dify/`，并准备好 `docker/.env`。真正启动还需要本机有 Docker。当前仓库不复制 Dify 的 compose 文件，而是直接复用官方自托管方案。
+如果你用的是兼容 OpenAI API 的其他服务，也可以把 `OPENAI_BASE_URL` 改成你自己的地址。
 
-### 3. 填人物包与资料
+### 3. 准备资料
 
-先看：
+先看这几个文件：
 
-- [personas/yalom/persona.yaml](/home/tommy21/Irvin-bot/personas/yalom/persona.yaml)
-- [personas/yalom/sources_manifest.csv](/home/tommy21/Irvin-bot/personas/yalom/sources_manifest.csv)
-- [docs/dify-runbook.md](/home/tommy21/Irvin-bot/docs/dify-runbook.md)
+- [personas/yalom/persona.yaml](personas/yalom/persona.yaml)
+- [personas/yalom/sources_manifest.csv](personas/yalom/sources_manifest.csv)
+- [personas/yalom/themes/README.md](personas/yalom/themes/README.md)
 
-书籍整理：
+把书或网页整理进仓库：
 
 ```bash
 python3 scripts/normalize_book.py --persona-id yalom --source-id gift_of_therapy --input /path/to/book.epub
 python3 scripts/chunk_markdown.py --persona-id yalom --source-id gift_of_therapy
 ```
 
-公开网页抓取：
+或者：
 
 ```bash
 python3 scripts/crawl4ai_capture.py --persona-id yalom --source-id yalom_site_home --url https://www.yalom.com/
 python3 scripts/chunk_markdown.py --persona-id yalom --source-id yalom_site_home --public
 ```
 
-### 4. 同步到 Dify 知识库
+### 4. 建本地索引
 
 ```bash
-export DIFY_KNOWLEDGE_API_KEY=...
-python3 scripts/dify_dataset_sync.py --persona-id yalom --dataset-name persona-yalom
+make build-index
 ```
 
-### 5. 在 Dify 里搭聊天流
+### 5. 启动 CLI
 
-聊天流配置步骤见 [docs/dify-runbook.md](/home/tommy21/Irvin-bot/docs/dify-runbook.md)。仓库提供的是可粘贴的 prompt 资产和流程说明，不伪造一份不确定的 Dify DSL。
+```bash
+make chat
+```
 
-### 6. 跑校验与评测
+如果你已经安装成可执行命令，也可以直接：
+
+```bash
+yalom
+```
+
+CLI 里可用的命令：
+
+- `/new`：开一个新会话
+- `/summary`：看当前会话摘要
+- `/sources`：看上一轮用了哪些来源
+- `/save`：立即保存当前会话
+- `/quit`：退出
+
+单轮调用也可以：
+
+```bash
+python3 scripts/chat_once.py --persona-id yalom --message "我最近总觉得自己和别人隔着一层玻璃。"
+```
+
+## 校验和评测
 
 ```bash
 make validate
 make unit
-make eval
+make eval-local
 ```
 
-`make eval` 会通过 Promptfoo 调 Dify 的 App API，所以需要先在环境变量中设置人物对应的 App API Key，例如 `DIFY_APP_API_KEY_YALOM`。
+## Dify 现在是什么状态
 
-## 已实现的 MVP 边界
+Dify 相关东西还在仓库里，但已经不是主路径了。
 
-- 只做文本
-- 默认只保留会话上下文
-- 长期记忆只建议写入明确同意的偏好、持续议题或跟进事项
-- 不做“我是亚隆本人”的扮演
-- 不做诊断、治疗方案、药量建议、危机替代支持
-- 知识库按人物隔离，第二人物 `rogers_smoke` 只作为扩展与串库冒烟脚手架
+如果你只是想用现在这个 CLI，可以完全不碰 Dify。  
+如果你还想保留旧实验流，再看这些：
 
-## 当前限制
-
-- Dify 工作流仍需在 UI 中按 runbook 手工搭一次
-- 当前环境若没有 Docker，只能先完成资料治理、脚本校验与评测接线
-- `crawl4ai`、`ebooklib`、`pypdf` 都是按需依赖；未安装时对应脚本会给出明确提示
-
+- [docs/dify-runbook.md](docs/dify-runbook.md)
+- `make eval-dify`

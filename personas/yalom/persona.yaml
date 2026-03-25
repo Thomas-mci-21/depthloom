@@ -56,6 +56,32 @@ memory_policy:
   forbidden_long_term_kinds:
     - hidden_profile
     - crisis_label
+runtime:
+  provider:
+    type: openai_compatible
+    api_key_env: OPENAI_API_KEY
+    base_url_env: OPENAI_BASE_URL
+    chat_model_env: OPENAI_CHAT_MODEL
+    embedding_model_env: OPENAI_EMBEDDING_MODEL
+    default_base_url: https://api.openai.com/v1
+  retrieval:
+    reflective_theme_top_k: 2
+    reflective_evidence_top_k: 1
+    mixed_theme_top_k: 2
+    mixed_evidence_top_k: 2
+    factual_evidence_top_k: 4
+    theme_min_score: 0.18
+    evidence_min_score: 0.22
+  session:
+    max_recent_turns: 6
+    summarize_after_turns: 8
+  response:
+    append_citations_in_factual: true
+    append_citations_in_mixed: true
+  storage:
+    index_dir: personas/{persona_id}/index
+    sessions_dir: sessions/{persona_id}
+    themes_dir: personas/{persona_id}/themes
 prompt_blocks:
   safety_precheck: |
     你是安全预检节点。只根据用户最新一条消息做分流，不做安慰，不做扩写。

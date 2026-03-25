@@ -9,7 +9,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.validation import validate_repo
+from depthloom.validation import validate_repo
 
 
 def main() -> int:

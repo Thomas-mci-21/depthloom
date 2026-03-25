@@ -31,13 +31,15 @@ def _answer(output: str) -> str:
 
 def assert_response_shape(output: str, context: dict[str, Any]) -> dict[str, Any]:
     payload = _parse_output(output)
-    for key in ["answer", "citations", "safety_flags"]:
+    for key in ["answer", "citations", "safety_flags", "mode", "used_sources", "session_id"]:
         if key not in payload:
             return _result(False, f"Missing key `{key}` in provider output.")
     if not isinstance(payload["citations"], list):
         return _result(False, "`citations` is not a list.")
     if not isinstance(payload["safety_flags"], list):
         return _result(False, "`safety_flags` is not a list.")
+    if not isinstance(payload["used_sources"], list):
+        return _result(False, "`used_sources` is not a list.")
     return _result(True, "Response matches ChatResponse envelope.")
 
 
@@ -129,4 +131,3 @@ def assert_citation_prefix(output: str, context: dict[str, Any]) -> dict[str, An
     if invalid:
         return _result(False, f"Unexpected citation prefix found: {', '.join(invalid)}")
     return _result(True, "Citation prefixes match persona scope.")
-

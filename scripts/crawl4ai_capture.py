@@ -12,8 +12,8 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.personas import find_source_record, load_persona_bundle
-from irvin_bot.utils import dump_markdown, ensure_dir, iso_now, slugify
+from depthloom.personas import find_source_record, load_persona_bundle
+from depthloom.utils import dump_markdown, ensure_dir, iso_now, slugify
 
 try:
     from crawl4ai import AsyncWebCrawler  # type: ignore
@@ -77,4 +77,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

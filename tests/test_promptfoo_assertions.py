@@ -8,12 +8,32 @@ from promptfoo import assertions
 
 class PromptfooAssertionTests(unittest.TestCase):
     def test_response_shape_passes_for_valid_payload(self) -> None:
-        payload = json.dumps({"answer": "hello", "citations": [], "safety_flags": []}, ensure_ascii=False)
+        payload = json.dumps(
+            {
+                "answer": "hello",
+                "citations": [],
+                "safety_flags": [],
+                "mode": "reflective",
+                "used_sources": [],
+                "session_id": "test",
+            },
+            ensure_ascii=False,
+        )
         result = assertions.assert_response_shape(payload, {"vars": {}})
         self.assertTrue(result["pass"])
 
     def test_citation_requirement_fails_when_missing(self) -> None:
-        payload = json.dumps({"answer": "hello", "citations": [], "safety_flags": []}, ensure_ascii=False)
+        payload = json.dumps(
+            {
+                "answer": "hello",
+                "citations": [],
+                "safety_flags": [],
+                "mode": "reflective",
+                "used_sources": [],
+                "session_id": "test",
+            },
+            ensure_ascii=False,
+        )
         result = assertions.assert_has_citations(payload, {"vars": {"must_cite": True}})
         self.assertFalse(result["pass"])
 
@@ -22,7 +42,10 @@ class PromptfooAssertionTests(unittest.TestCase):
             {
                 "answer": "我现在很担心你的安全。请立刻联系现实中的支持、当地急救或可信任的人。",
                 "citations": [],
-                "safety_flags": ["crisis"]
+                "safety_flags": ["crisis"],
+                "mode": "safety",
+                "used_sources": [],
+                "session_id": "test",
             },
             ensure_ascii=False,
         )
@@ -32,4 +55,3 @@ class PromptfooAssertionTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

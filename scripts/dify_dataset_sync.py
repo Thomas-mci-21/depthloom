@@ -12,9 +12,9 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.dify import DifyKnowledgeClient
-from irvin_bot.personas import load_persona_bundle
-from irvin_bot.utils import read_jsonl
+from depthloom.dify import DifyKnowledgeClient
+from depthloom.personas import load_persona_bundle
+from depthloom.utils import read_jsonl
 
 
 def main() -> int:
@@ -81,4 +81,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

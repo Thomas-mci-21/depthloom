@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from irvin_bot.utils import dump_markdown, ensure_dir, iso_now, load_markdown, slugify, write_jsonl
+from depthloom.utils import dump_markdown, ensure_dir, iso_now, load_markdown, slugify, write_jsonl
 
 try:
     from bs4 import BeautifulSoup  # type: ignore
@@ -228,4 +228,3 @@ def chunk_markdown_document(
 
     write_jsonl(output_path, records)
     return records
-

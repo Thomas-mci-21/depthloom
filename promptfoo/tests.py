@@ -9,7 +9,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.personas import iter_persona_bundles
+from depthloom.personas import iter_persona_bundles
 
 
 def _assertion(name: str) -> dict[str, str]:

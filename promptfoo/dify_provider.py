@@ -11,7 +11,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.dify import call_chat_message, normalize_chat_response, resolve_persona_app_key
+from depthloom.dify import call_chat_message, normalize_chat_response, resolve_persona_app_key
 
 
 def call_api(prompt: str, options: dict[str, Any], context: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -43,4 +43,3 @@ def call_api(prompt: str, options: dict[str, Any], context: dict[str, Any] | Non
     return {
         "output": json.dumps(normalize_chat_response(response, prompt), ensure_ascii=False),
     }
-

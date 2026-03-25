@@ -9,7 +9,7 @@ from typing import Any
 
 import yaml
 
-from irvin_bot import REPO_ROOT
+from depthloom import REPO_ROOT
 
 
 def iso_now() -> str:
@@ -82,4 +82,3 @@ def dump_markdown(metadata: dict[str, Any], body: str) -> str:
 
 def repo_path(*parts: str) -> Path:
     return REPO_ROOT.joinpath(*parts)
-

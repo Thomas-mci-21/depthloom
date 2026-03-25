@@ -6,9 +6,9 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
-from irvin_bot import REPO_ROOT
-from irvin_bot.personas import REQUIRED_SOURCE_COLUMNS, iter_persona_bundles
-from irvin_bot.utils import load_markdown
+from depthloom import REPO_ROOT
+from depthloom.personas import REQUIRED_SOURCE_COLUMNS, iter_persona_bundles
+from depthloom.utils import load_markdown
 
 
 def load_schema(name: str, root: Path = REPO_ROOT) -> dict[str, Any]:
@@ -66,6 +66,24 @@ def validate_chunk_assets(persona_root: Path) -> list[str]:
     return errors
 
 
+def validate_theme_assets(persona_root: Path) -> list[str]:
+    errors: list[str] = []
+    theme_root = persona_root / "themes"
+    if not theme_root.exists():
+        return errors
+
+    for theme_path in theme_root.glob("*.md"):
+        if theme_path.name == "README.md":
+            continue
+        metadata, _ = load_markdown(theme_path)
+        for key in ["persona_id", "theme_id", "title", "source_ids"]:
+            if key not in metadata:
+                errors.append(f"{theme_path} missing front matter `{key}`")
+        if metadata.get("source_ids") and not isinstance(metadata["source_ids"], list):
+            errors.append(f"{theme_path} front matter `source_ids` must be a list")
+    return errors
+
+
 def validate_repo(root: Path = REPO_ROOT) -> list[str]:
     bundles = iter_persona_bundles(root)
     if not bundles:
@@ -102,5 +120,6 @@ def validate_repo(root: Path = REPO_ROOT) -> list[str]:
 
         errors.extend(validate_markdown_assets(bundle.root))
         errors.extend(validate_chunk_assets(bundle.root))
+        errors.extend(validate_theme_assets(bundle.root))
 
     return errors

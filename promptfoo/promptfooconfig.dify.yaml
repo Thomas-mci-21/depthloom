@@ -1,0 +1,7 @@
+description: Legacy Dify app evaluation
+prompts:
+  - "{{prompt}}"
+providers:
+  - file://dify_provider.py
+tests:
+  - file://tests.py:generate_tests

@@ -66,10 +66,12 @@
     "memory_policy": {
       "type": "object"
     },
+    "runtime": {
+      "type": "object"
+    },
     "enabled_for_eval": {
       "type": "boolean"
     }
   },
   "additionalProperties": true
 }
-

@@ -4,8 +4,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from irvin_bot.book_pipeline import chunk_markdown_document, split_markdown_sections
-from irvin_bot.utils import dump_markdown, read_jsonl
+from depthloom.book_pipeline import chunk_markdown_document, split_markdown_sections
+from depthloom.utils import dump_markdown, read_jsonl
 
 
 class BookPipelineTests(unittest.TestCase):
@@ -45,4 +45,3 @@ class BookPipelineTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

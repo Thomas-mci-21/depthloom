@@ -5,8 +5,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from irvin_bot import REPO_ROOT
-from irvin_bot.utils import load_yaml, read_jsonl
+from depthloom import REPO_ROOT
+from depthloom.utils import load_yaml, read_jsonl
 
 REQUIRED_SOURCE_COLUMNS = [
     "id",

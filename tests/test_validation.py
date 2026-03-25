@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import unittest
 
-from irvin_bot import REPO_ROOT
-from irvin_bot.validation import validate_repo
+from depthloom import REPO_ROOT
+from depthloom.validation import validate_repo
 
 
 class ValidationTests(unittest.TestCase):

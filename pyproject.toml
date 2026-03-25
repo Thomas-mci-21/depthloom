@@ -3,12 +3,13 @@ requires = ["setuptools>=69", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "irvin-bot-mvp"
+name = "depthloom"
 version = "0.1.0"
-description = "Dify-first local MVP scaffold for a Yalom-inspired existential dialogue assistant"
+description = "Code-first local runtime for DepthLoom, a Yalom-inspired existential dialogue assistant"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+  "numpy>=2.0.0",
   "PyYAML>=6.0.2",
   "jsonschema>=4.23.0",
   "requests>=2.32.3",
@@ -30,3 +31,5 @@ package-dir = {"" = "src"}
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[project.scripts]
+yalom = "depthloom.cli.yalom:main"

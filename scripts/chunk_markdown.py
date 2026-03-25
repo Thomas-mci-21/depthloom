@@ -11,8 +11,8 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from irvin_bot.book_pipeline import chunk_markdown_document
-from irvin_bot.personas import load_persona_bundle
+from depthloom.book_pipeline import chunk_markdown_document
+from depthloom.personas import load_persona_bundle
 
 
 def main() -> int:
@@ -52,4 +52,3 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
